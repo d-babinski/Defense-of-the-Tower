@@ -303,6 +303,7 @@ public class Main : MonoBehaviour
         {
             Image healthbarParent = Instantiate(healthbarPrefab);
             healthbarParent.transform.SetParent(canvas.transform);
+            healthbarParent.transform.localScale = Vector3.one;
             healthbars[i].healthBarBackground = healthbarParent;
             healthbars[i].healthbarForeground = healthbarParent.transform.GetChild(0).GetComponent<Image>();
             healthbarParent.gameObject.SetActive(false);
@@ -326,8 +327,7 @@ public class Main : MonoBehaviour
 
         for (ushort i = 0; i < playerActions.Length; i++)
         {
-            Button _button = CreateTextureButton(Resources.Load<Sprite>(playerActions[i].iconPath), colorButtonBackground);
-            _button.transform.SetParent(canvas.transform);
+            Button _button = CreateTextureButton(Resources.Load<Sprite>(playerActions[i].iconPath), colorButtonBackground, canvas);
             ushort _idx = i; //to avoid loop value binding shenanigans
             _button.onClick.AddListener(() => OnPlayerActionClicked(_idx));
             SetUIAnchorsBottomRight(_button.gameObject, new Vector2(_currentX, _currentY));
@@ -879,9 +879,11 @@ public class Main : MonoBehaviour
         healthbars[_healthbarIdx].unitIdx = ZERO_INDEX_USED_AS_INVALID;
     }
 
-    public Button CreateTextureButton(Sprite _icon, Color _bgColor)
+    public Button CreateTextureButton(Sprite _icon, Color _bgColor, Canvas _canvas)
     {
         Button _button = Instantiate(buttonPrefab);
+        _button.transform.SetParent(_canvas.transform);
+        _button.transform.localScale = Vector3.one;
         Image _background = _button.transform.GetChild(0).GetComponent<Image>();
         _background.color = _bgColor;
 
@@ -895,6 +897,7 @@ public class Main : MonoBehaviour
     {
         TextMeshProUGUI _textMesh = Instantiate(labelPrefab);
         _textMesh.transform.SetParent(_canvas.transform);
+        _textMesh.transform.localScale = Vector3.one;
         _textMesh.SetText(_text);
         return _textMesh;
     }
