@@ -6,11 +6,13 @@ Since project main focus is showcasing the code - heavy focus was put on perform
 I don't use AI for code nor art.
 
 Here below is a short video of core gameplay of the game:
-{% include embed/youtube.html id='EsQXaWYZb5U' %}
+https://youtu.be/EsQXaWYZb5U
 
 You can also play the game directly in browser on itch.io:
-<iframe frameborder="0" src="https://itch.io/embed/4456390" width="552" height="167"><a href="https://flushedale.itch.io/defense-of-the-tower">Defense of the Tower by FlushedAle</a></iframe>
+https://flushedale.itch.io/defense-of-the-tower
 
+
+## Structure
 Most of game code (around 99%) happens in 'Scripts/Main.cs' and thats for several reasons:
 - This way whole thought process of design and connections between systems is loud and clear at a glance
 - Since code is procedural - it reads like a book, 10-15 mins and you understand everything
